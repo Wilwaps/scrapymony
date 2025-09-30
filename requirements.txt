@@ -11,3 +11,5 @@ webdriver-manager
 python-telegram-bot
 selenium-wire
 blinker==1.6.2
+customtkinter
+tkinter

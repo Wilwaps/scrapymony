@@ -1,0 +1,75 @@
+{
+    "telegram_token": "",
+    "commands": {
+        "bcv": {
+            "url": "https://www.bcv.org.ve/",
+            "selector": "#dolar",
+            "description": "Tasa oficial del BCV de Venezuela",
+            "active": true,
+            "scraper_type": "bcv"
+        },
+        "comprar": {
+            "url": "https://p2p.binance.com/es/trade/buy/USDT?fiat=VES",
+            "selector": "api",
+            "description": "Análisis de vendedores en Binance P2P (para comprar USDT)",
+            "active": true,
+            "scraper_type": "binance_buy"
+        },
+        "vender": {
+            "url": "https://p2p.binance.com/es/trade/sell/USDT?fiat=VES",
+            "selector": "api", 
+            "description": "Análisis de compradores en Binance P2P (para vender USDT)",
+            "active": true,
+            "scraper_type": "binance_sell"
+        },
+        "xrp": {
+            "url": "https://coinmarketcap.com/currencies/xrp/",
+            "selector": ".priceValue",
+            "description": "Precio actual de XRP en tiempo real",
+            "active": false,
+            "scraper_type": "generic"
+        },
+        "btc": {
+            "url": "https://coinmarketcap.com/currencies/bitcoin/",
+            "selector": ".priceValue",
+            "description": "Precio actual de Bitcoin en tiempo real",
+            "active": false,
+            "scraper_type": "generic"
+        },
+        "eth": {
+            "url": "https://coinmarketcap.com/currencies/ethereum/",
+            "selector": ".priceValue",
+            "description": "Precio actual de Ethereum en tiempo real", 
+            "active": false,
+            "scraper_type": "generic"
+        }
+    },
+    "information_sources": {
+        "criptonoticias": {
+            "url": "https://www.criptonoticias.com/",
+            "selector": ".entry-title",
+            "description": "Últimas noticias de criptomonedas",
+            "active": true
+        },
+        "coindesk": {
+            "url": "https://www.coindesk.com/",
+            "selector": ".headline",
+            "description": "Noticias financieras y blockchain",
+            "active": true
+        }
+    },
+    "scraping_settings": {
+        "timeout": 30,
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "retry_attempts": 3,
+        "retry_delay": 2
+    },
+    "bot_settings": {
+        "name": "Analicer Bot v2.0",
+        "description": "Bot inteligente de análisis de mercado",
+        "version": "2.0.0",
+        "auto_start": false,
+        "log_level": "INFO"
+    }
+}
