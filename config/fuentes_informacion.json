@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-10-05",
+  "notes": "Edita esta lista para agregar o deshabilitar fuentes. Usa /recargar_fuentes para recargar sin reiniciar el bot.",
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "domain": "wikipedia.org",
+      "type": "wikipedia",
+      "enabled": true
+    },
+    {
+      "name": "Binance Academy",
+      "domain": "binance.com",
+      "path_hint": "academy/es",
+      "type": "html",
+      "enabled": true
+    },
+    {
+      "name": "Criptonoticias - Academia",
+      "domain": "criptonoticias.com",
+      "path_hint": "academia",
+      "type": "html",
+      "enabled": true
+    },
+    {
+      "name": "Investopedia (ES)",
+      "domain": "es.investopedia.com",
+      "type": "html",
+      "enabled": false
+    }
+  ]
+}

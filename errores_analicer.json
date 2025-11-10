@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "proyecto": "Analicer Bot v2.1",
+    "python": "3.11",
+    "sistema": "Windows 10",
+    "ultima_actualizacion": "2025-10-08"
+  },
+  "errores": {
+    "S001": {
+      "fecha": "2025-10-08T00:00:00",
+      "cat": "event_loop",
+      "desc": "Bloqueo del event loop por operaciones síncronas en handlers",
+      "causa": "Selenium/web requests ejecutándose directamente en handlers async",
+      "solucion": "Offload con asyncio.to_thread() en /bcv, /comprar, /vender y conversación",
+      "prevencion": "Cualquier operación de E/S o CPU pesada debe ir con to_thread()",
+      "estado": "resuelto_v2.1"
+    },
+    "N001": {
+      "fecha": "2025-10-08T00:00:00",
+      "cat": "red",
+      "desc": "Timeouts intermitentes en Wikipedia y fuentes externas",
+      "causa": "Red inestable, status 429/5xx sin reintentos",
+      "solucion": "requests.Session con HTTPAdapter y Retry(backoff_factor=1.2, total=3)",
+      "prevencion": "Usar sesión compartida con reintentos en todas las llamadas externas",
+      "estado": "resuelto_v2.1"
+    },
+    "M001": {
+      "fecha": "2025-10-08T00:00:00",
+      "cat": "formato",
+      "desc": "MarkdownV2 rompe mensajes por caracteres especiales",
+      "prevencion": "escape_markdown_v2() para todo contenido con parse_mode=MarkdownV2",
+      "estado": "en_uso"
+    },
+    "D001": {
+      "fecha": "2025-10-08T00:00:00",
+      "cat": "selenium",
+      "desc": "Chrome/Driver ausente o incompatibilidad",
+      "causa": "Chrome no instalado o driver no descargado/correspondiente",
+      "solucion": "webdriver-manager descarga driver; validar instalación de Chrome; usar headless",
+      "debug": "Probar inicio de Chrome con opciones; revisar versiones y PATH del perfil",
+      "estado": "pendiente_verificacion"
+    },
+    "B001": {
+      "fecha": "2025-10-08T00:00:00",
+      "cat": "binance",
+      "desc": "No se intercepta /bapi/... en Binance P2P",
+      "causa": "Bloqueo regional/latencias; cambios en endpoints",
+      "solucion": "Aumentar timeout, reintentos; validar cookies/región; fallback informativo",
+      "estado": "pendiente_repro"
+    }
+  },
+  "soluciones_rapidas": {
+    "offload": "await asyncio.to_thread(func, *args)",
+    "retry_http": "requests.Session + HTTPAdapter(Retry(total=3, backoff_factor=1.2))",
+    "mdv2": "escape_markdown_v2(text)",
+    "ps_encadenado": "Comprobar $LASTEXITCODE entre pasos; evitar '&&' en PS 5.1"
+  },
+  "refs": {
+    "mejores_practicas": "c:\\Users\\pc1\\Documents\\MEGA\\PYTHON\\mejores_practicas.json",
+    "errores_generales": "c:\\Users\\pc1\\Documents\\MEGA\\PYTHON\\errores_memoria.json"
+  }
+}

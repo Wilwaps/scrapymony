@@ -8,8 +8,10 @@ reportlab
 google-api-python-client
 selenium
 webdriver-manager
-python-telegram-bot
-selenium-wire
-blinker==1.6.2
-customtkinter
-tkinter
+python-telegram-bot>=20.0
+selenium>=4.0.0
+selenium-wire>=5.1.0
+webdriver-manager>=3.8.0
+customtkinter>=5.0.0
+requests>=2.28.0
+wikipedia-api>=0.6.0

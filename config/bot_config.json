@@ -1,0 +1,31 @@
+{
+    "telegram_token": "7588733187:AAF_EvGDa4K9LGbMrtYnjiYMY7ZETx9XV6o",
+    "commands": {
+        "bcv": {
+            "url": "https://www.bcv.org.ve/",
+            "selector": "#dolar",
+            "description": "Tasa oficial del BCV",
+            "active": true
+        },
+        "comprar": {
+            "url": "https://p2p.binance.com/es/trade/buy/USDT?fiat=VES",
+            "selector": "api",
+            "description": "Análisis de vendedores Binance P2P",
+            "active": true
+        },
+        "vender": {
+            "url": "https://p2p.binance.com/es/trade/sell/USDT?fiat=VES",
+            "selector": "api",
+            "description": "Análisis de compradores Binance P2P",
+            "active": true
+        }
+    },
+    "scraping_settings": {
+        "timeout": 30,
+        "headless": true,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    },
+    "referrals": {
+        "binance": "https://www.binance.com/activity/referral-entry/CPA?ref=CPA_00EJQ1UKKQ"
+    }
+}

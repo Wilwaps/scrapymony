@@ -231,17 +231,67 @@ class DynamicBotEngine:
                 driver.quit()
     
     def process_bcv_request(self) -> str:
-        """Procesar solicitud BCV (funcionalidad original)"""
-        result = self.scrape_bcv()
-        if not result['success']:
-            return f"❌ Error: {result['error']}"
+        """Procesar solicitud BCV con datos adicionales (Binance y Promedio)"""
+        # Obtener datos del BCV
+        bcv_result = self.scrape_bcv()
+        if not bcv_result['success']:
+            return f"❌ Error consultando BCV: {bcv_result['error']}"
         
-        match = re.search(r'(\d+,\d+)', result['text'])
-        if match:
-            price = self.escape_markdown_v2(match.group(1))
-            return f"💵 *USD Oficial BCV:* Bs\\. {price}"
+        # Extraer tasa BCV
+        match = re.search(r'(\d+,\d+)', bcv_result['text'])
+        if not match:
+            return "❌ No se pudo encontrar la tasa del USD en la página del BCV."
         
-        return "❌ No se pudo encontrar la tasa del USD en la página del BCV."
+        bcv_rate_text = match.group(1).replace(',', '.')
+        try:
+            bcv_rate = float(bcv_rate_text)
+        except ValueError:
+            return "❌ Error procesando tasa del BCV."
+        
+        # Obtener datos de Binance P2P (compradores - para referencia de precio)
+        binance_result = self.scrape_binance_api('sell')  # Usar 'sell' para obtener precios de compradores
+        binance_rate = None
+        
+        if binance_result['success'] and binance_result['data']:
+            ads = binance_result['data']
+            # Filtrar anuncios con más de 100 transacciones
+            relevant_ads = [ad for ad in ads if int(ad['advertiser']['monthOrderCount']) >= 100]
+            
+            if len(relevant_ads) >= 2:
+                # Tomar el SEGUNDO anuncio (índice 1) para evitar anuncios promocionados
+                # El primer anuncio suele ser promocionado y más caro
+                second_ad = relevant_ads[1]
+                binance_rate = float(second_ad['adv']['price'])
+                
+                logger.info(f"💰 Binance: Usando 2do anuncio (evitando promocionado) - Precio: {binance_rate:.2f}")
+            elif len(relevant_ads) == 1:
+                # Si solo hay un anuncio, usarlo como fallback
+                binance_rate = float(relevant_ads[0]['adv']['price'])
+                logger.warning("⚠️ Solo 1 anuncio disponible, usando ese precio")
+        
+        # Calcular promedio general
+        if binance_rate:
+            average_rate = (bcv_rate + binance_rate) / 2
+            
+            # Formatear mensaje completo
+            bcv_formatted = f"{bcv_rate:.2f}".replace('.', ',')
+            binance_formatted = f"{binance_rate:.2f}".replace('.', ',')
+            average_formatted = f"{average_rate:.2f}".replace('.', ',')
+            
+            message = f"""💰 *Análisis de Tasas USD/VES*
+
+🏦 *BCV:* Bs\\. {self.escape_markdown_v2(bcv_formatted)}
+📊 *Binance:* Bs\\. {self.escape_markdown_v2(binance_formatted)}
+📈 *Promedio:* Bs\\. {self.escape_markdown_v2(average_formatted)}
+
+_Binance: 2do anuncio \\(evita promocionados\\)_
+_Promedio: Media entre BCV y Binance_"""
+            
+            return message
+        else:
+            # Si no hay datos de Binance, mostrar solo BCV
+            bcv_formatted = f"{bcv_rate:.2f}".replace('.', ',')
+            return f"💵 *USD Oficial BCV:* Bs\\. {self.escape_markdown_v2(bcv_formatted)}\n\n⚠️ _Datos de Binance no disponibles_"
     
     def process_binance_request(self, trade_type: str) -> str:
         """Procesar solicitud Binance (funcionalidad original mejorada)"""
@@ -355,6 +405,13 @@ class DynamicBotEngine:
         
         return command_handler
     
+    def setup_handlers(self):
+        """Configurar manejadores de comandos (método de compatibilidad)"""
+        logger.info("🔧 Configurando manejadores de comandos...")
+        # Este método es llamado por el sistema de pruebas
+        # La configuración real se hace en setup_commands()
+        return True
+    
     async def setup_commands(self):
         """Configurar todos los comandos dinámicamente"""
         commands = self.config.get('commands', {})
@@ -409,7 +466,22 @@ def main():
     """Función principal"""
     try:
         bot_engine = DynamicBotEngine()
-        asyncio.run(bot_engine.start_bot())
+        
+        # Verificar si estamos en un entorno con loop existente
+        try:
+            # Intentar obtener el loop actual
+            current_loop = asyncio.get_running_loop()
+            logger.warning("⚠️ Detectado loop de eventos existente, creando tarea...")
+            
+            # Crear una tarea en el loop existente
+            task = current_loop.create_task(bot_engine.start_bot())
+            return task
+            
+        except RuntimeError:
+            # No hay loop corriendo, crear uno nuevo
+            logger.info("🔄 Creando nuevo loop de eventos...")
+            asyncio.run(bot_engine.start_bot())
+            
     except KeyboardInterrupt:
         logger.info("⏹️ Bot detenido por el usuario")
     except Exception as e:

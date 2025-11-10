@@ -42,30 +42,74 @@ Un sistema completo de bot de Telegram con **interfaz de gestión visual**, **co
 | **Interfaz** | ❌ Solo código | ✅ GUI completa | 🚀 **NUEVO** |
 | **Comandos** | 🔒 Fijos (3) | ⚡ Dinámicos (∞) | 🚀 **NUEVO** |
 | **Configuración** | 🔧 Manual | 🖱️ Visual | 🚀 **NUEVO** |
-| **Scraping** | 📍 Específico | 🌐 Universal | 🚀 **NUEVO** |
-| **Monitoreo** | ❌ Sin logs | 📊 Dashboard | 🚀 **NUEVO** |
 | **Estabilidad** | ✅ Sólida | ✅ Mejorada | 📈 **UPGRADE** |
 
 ---
 
-## 🚀 **Inicio Rápido**
+## 🛠️ Instalación
 
-### **1. Ejecutar la Interfaz**
-```bash
-# ¡Un solo clic!
-run_analicer.bat
-```
+### Instalación Rápida (Recomendada)
 
-### **2. Configurar en la GUI**
-1. **🔑 Agregar token** de Telegram
-2. **⚡ Configurar comandos** (BCV, Binance ya incluidos)
-3. **➕ Añadir nuevos comandos** (/xrp, /btc, etc.)
-4. **🚀 Iniciar bot** desde la interfaz
+1. **Descargar el proyecto**:
+   ```bash
+   git clone https://github.com/analicer/analicer-bot
+   cd analicer-bot
+   ```
 
-### **3. ¡Disfrutar!**
-- Bot funcionando con **todos los comandos**
-- **Monitoreo en tiempo real**
-- **Logs detallados**
+2. **Configuración automática**:
+   ```bash
+   # Windows - Ejecutar como Administrador
+   setup_environment.bat
+   ```
+   Este script:
+   - ✅ Verifica Python 3.11+
+   - ✅ Crea entorno virtual
+   - ✅ Instala todas las dependencias
+   - ✅ Configura archivos iniciales
+   - ✅ Ejecuta pruebas del sistema
+
+3. **Configurar token de Telegram**:
+   - Obtén tu token de @BotFather en Telegram
+   - Edita `bot_config.json`
+   - Reemplaza el token de ejemplo con tu token real
+
+4. **Iniciar el Bot Manager**:
+   ```bash
+   # Windows
+   start_analicer.bat
+   ```
+
+### Instalación Manual
+
+Si prefieres instalar manualmente:
+
+1. **Crear entorno virtual**:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate  # Windows
+   ```
+
+2. **Instalar dependencias**:
+   ```bash
+   pip install -r requirements.txt
+   pip install python-telegram-bot selenium selenium-wire webdriver-manager customtkinter
+   ```
+
+3. **Configurar**:
+   ```bash
+   copy bot_config_example.json bot_config.json
+   # Editar bot_config.json con tu token
+   ```
+
+4. **Probar instalación**:
+   ```bash
+   python test_bot_system.py
+   ```
+
+5. **Iniciar**:
+   ```bash
+   python start_bot_manager.py
+   ```
 
 ---
 

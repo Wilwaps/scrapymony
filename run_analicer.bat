@@ -22,7 +22,7 @@ echo ✅ Lanzando Bot Manager...
 echo.
 
 REM Ejecutar el gestor del bot
-python bot_manager.py
+python start_bot_manager.py
 
 echo.
 echo ========================================

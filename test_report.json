@@ -1,0 +1,40 @@
+{
+  "timestamp": "2025-11-09 20:47:51",
+  "summary": {
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "success_rate": 100.0
+  },
+  "detailed_results": {
+    "file_structure": {
+      "status": "PASS",
+      "all_files_found": true
+    },
+    "dependencies": {
+      "status": "PASS",
+      "all_packages_found": true
+    },
+    "config_loading": {
+      "status": "PASS",
+      "commands_count": 3,
+      "active_commands": 3,
+      "commands": [
+        "bcv",
+        "comprar",
+        "vender"
+      ]
+    },
+    "dynamic_bot_import": {
+      "status": "PASS",
+      "methods_found": [
+        "build_command_handler",
+        "register_commands",
+        "run"
+      ]
+    },
+    "bot_manager_import": {
+      "status": "PASS"
+    }
+  }
+}

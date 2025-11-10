@@ -7,7 +7,7 @@ echo.
 
 call .\venv\Scripts\activate
 
-python telegram_bot.py
+python -m src.analicer_telegram.standalone_bot
 
 echo.
 echo ====================================================

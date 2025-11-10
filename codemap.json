@@ -1,0 +1,126 @@
+{
+  "proyecto": "scrapymony",
+  "version": "2.0",
+  "descripcion": "Sistema modular de análisis de tasas BCV y Binance P2P con arquitectura escalable",
+  "generated_at": "2025-11-09T14:27:00-04:00",
+  "arquitectura_v2": {
+    "core": {
+      "path": "src/analicer_core/",
+      "modulos": {
+        "config_loader": "Carga centralizada de configuración JSON",
+        "logging_setup": "Sistema de logging unificado",
+        "utils": {
+          "formatting": "Utilidades de formateo MarkdownV2"
+        },
+        "models": {
+          "price_snapshot": "Modelo de datos para precios"
+        },
+        "scraping": {
+          "browser": "Configuración de WebDriver",
+          "bcv": "Scraper BCV oficial",
+          "binance": "Scraper Binance P2P con interceptor",
+          "generic": "Scraper genérico configurable"
+        },
+        "services": {
+          "price_service": "Servicio de agregación de precios",
+          "knowledge_service": "Motor de conocimiento cripto + Wikipedia"
+        }
+      }
+    },
+    "telegram": {
+      "path": "src/analicer_telegram/",
+      "bots": {
+        "standalone_bot": "Bot con conversación IA y comandos completos",
+        "dynamic_bot": "Motor de comandos dinámicos desde JSON"
+      }
+    },
+    "gui": {
+      "path": "src/analicer_gui/",
+      "componentes": {
+        "manager_app": "GUI avanzado CustomTkinter para gestión"
+      }
+    }
+  },
+  "configuracion": {
+    "path": "config/",
+    "archivos": {
+      "bot_config.json": "Configuración principal (token, comandos, scraping)",
+      "fuentes_informacion.json": "Fuentes externas para conocimiento"
+    }
+  },
+  "legacy": {
+    "path": "legacy/",
+    "archivos_v1": [
+      "telegram_bot.py",
+      "telegram_bot_dynamic.py",
+      "telegram_bot_standalone.py",
+      "telegram_bot_v1_stable.py",
+      "bot_manager.py",
+      "run_bot_fixed.py"
+    ]
+  },
+  "launchers": {
+    "manager_gui": "start_analicer.bat → start_bot_manager.py",
+    "standalone_bot": "launch_standalone_bot.bat → src.analicer_telegram.standalone_bot",
+    "dynamic_bot": "launch_dynamic_bot.bat → src.analicer_telegram.dynamic_bot",
+    "legacy_compat": ["INICIAR_BOT.bat", "INICIAR_BOT_V2.bat"]
+  },
+  "testing": {
+    "suites": {
+      "test_bot_system": "Pruebas de integración V2",
+      "test_commands": "Pruebas de comandos y scrapers",
+      "test_v2.1_complete": "Suite completa v2.1",
+      "test_conversation_sources": "Pruebas de conocimiento"
+    }
+  },
+  "dependencias": {
+    "python": "3.11+",
+    "core": [
+      "python-telegram-bot>=20.0",
+      "selenium>=4.0",
+      "selenium-wire>=5.0",
+      "webdriver-manager>=4.0"
+    ],
+    "servicios": [
+      "requests>=2.31",
+      "beautifulsoup4>=4.12",
+      "wikipedia-api>=0.6"
+    ],
+    "gui": "customtkinter>=5.2"
+  },
+  "comandos_telegram": {
+    "precios": {
+      "/bcv": "Análisis completo BCV + Binance + Promedio",
+      "/comprar": "Vendedores Binance P2P (mejores precios)",
+      "/vender": "Compradores Binance P2P (mejores precios)"
+    },
+    "conocimiento": {
+      "/crypto": "Búsqueda de criptomonedas (Wikipedia + fuentes)",
+      "/fuentes": "Listar fuentes de información habilitadas",
+      "/recargar_fuentes": "Recargar archivo de fuentes"
+    },
+    "sistema": {
+      "/help": "Ayuda completa",
+      "/reload": "Recargar config (solo dynamic bot)"
+    },
+    "conversacion": "Mensajes libres procesados con IA (standalone bot)"
+  },
+  "deployment": {
+    "target": "Railway / Render / Heroku",
+    "estructura": {
+      "pyproject.toml": "Configuración del proyecto Python",
+      "requirements.txt": "Dependencias pip",
+      "Procfile": "Comandos de inicio Railway"
+    }
+  },
+  "caracteristicas_v2": [
+    "Arquitectura modular y escalable",
+    "Servicios centralizados reutilizables",
+    "Scrapers independientes y testeables",
+    "Dos modos de bot (standalone + dynamic)",
+    "Sistema de conocimiento con Wikipedia",
+    "GUI manager con tabs avanzados",
+    "Logging y configuración centralizados",
+    "Preparado para API REST futura"
+  ]
+}
